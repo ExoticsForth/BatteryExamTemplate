@@ -11,21 +11,22 @@ const client = hc("/");
 
 // Define the main App component
 /*
-This is called a functions in JavaScript ES6 syntax, 
-also called as "Lambda Functions" in other languages 
-or "Arrow Functions" in JavaScript.
+	So what is `const App = () => {}` doing here?
+	
+	const functionName = (parameters) => {functionBody}
 
-const functionName = (parameters) => {functionBody}
+	This is called a functions in JavaScript ES6 syntax, 
+	also called as "Lambda Functions" in other languages 
+	or "Arrow Functions" in JavaScript.
 
-The main indication of an arrow function is the "=>" syntax, 
-which is a more concise way to write functions compared to traditional function expressions.
+	The main indication of an arrow function is the "=>" syntax, 
+	which is a more concise way to write functions compared to traditional function expressions.
 
-There are two kind of functions in JavaScript with XML
-1. A capitalized function name (like App) is a common convention in React to indicate that the function is a component.
-which includes the return statement that returns JSX (a syntax extension for JavaScript that looks similar to HTML) 
-to render the UI.
-2. While a lowercase function name (like submit) is typically used for regular functions that are not components. 
-
+	There are two kind of functions in JavaScript with XML (JSX syntax):
+	- A pascal cased function name (like App) is a common convention in React to indicate that the function is a component.
+	which includes the return statement that returns JSX (a syntax extension for JavaScript that looks similar to HTML) 
+	to render the UI.
+	- While a camel cased function name (like submit) is typically used for regular functions that are not components. 
 */
 const App = () => {
 	// State to hold the list of questions and the form data for new questions
