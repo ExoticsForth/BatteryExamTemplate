@@ -106,7 +106,10 @@ app.post("/api/questions", async (c) => {
 	/* 
 		So what is `.execute(sql)` doing here?
 
-		db.execute(sql`SQL_QUERY`)
+		`db.execute(sql`SQL_QUERY`)`
+
+		So remember we initialized our database connection with 
+		`const db = drizzle("postgresql://postgres@localhost:5432/battery");`
 
 		The `execute` method is a function provided by the Drizzle ORM to run raw SQL queries against the database.
 
