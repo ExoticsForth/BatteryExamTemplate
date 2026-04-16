@@ -58,6 +58,12 @@ export default function App() {
 		console.log("Loaded questions:", data);
 	};
 
+	const deleteQuestion = async (id) => {
+		await client.api.questions[":id"].$delete({ param: { id: String(id) } });
+		console.log("Deleted question with id:", id);
+		load();
+	};
+
 	// useEffect hook to load questions when the app mounts
 	useEffect(() => {
 		load();
@@ -170,6 +176,9 @@ export default function App() {
 										<button type="button" onClick={() => startEdit(r)}>
 											Edit
 										</button>
+									</td>
+									<td>
+										<button onClick={() => deleteQuestion(r.id)}>Delete</button>
 									</td>
 								</>
 							)}
