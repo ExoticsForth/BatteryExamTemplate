@@ -128,8 +128,8 @@ app.post("/api/questions", async (c) => {
 		sql`INSERT INTO question (category, difficulty, question, answer) VALUES (${category}, ${difficulty}, ${question}, ${answer})`,
 	);
 	/* 
-		It's a good practice to log the inserted question for debugging purposes 
-		so that we can verify that the data is being inserted correctly into the database.
+		It's a good practice to log the database transactions for debugging purposes 
+		so that we can verify that the data is being procssed correctly into the database.
 	*/
 	console.log("Inserted question:", {
 		category,
