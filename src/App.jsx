@@ -24,6 +24,7 @@ export default function App() {
 		const res = await client.api.questions.$get();
 		const data = await res.json();
 		setRows(Array.isArray(data.rows) ? data.rows : []);
+		console.log("Loaded questions:", data.rows);
 	};
 
 	// useEffect hook to load questions when the app mounts
@@ -39,6 +40,7 @@ export default function App() {
 		});
 		setForm((prev) => ({ ...prev, question: "", answer: "" }));
 		load();
+		console.log("Submitted new question:", form);
 	};
 
 	// HTML render the UI for the app, including a form to add new questions and a list of existing questions
