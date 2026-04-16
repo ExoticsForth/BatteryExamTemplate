@@ -24,7 +24,7 @@ export default function App() {
 		const res = await client.api.questions.$get();
 		const data = await res.json();
 		setRows(Array.isArray(data.rows) ? data.rows : []);
-		console.log("Loaded questions:", data.rows);
+		console.log("Loaded questions:", data);
 	};
 
 	// useEffect hook to load questions when the app mounts
