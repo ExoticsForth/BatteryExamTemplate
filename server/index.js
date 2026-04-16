@@ -11,9 +11,9 @@ import { sql } from "drizzle-orm";
 
 	Hono is a web framework for building APIs and web applications.
 	It's comparable to `Express.js` in the Node.js ecosystem but is designed to be more lightweight and performant.
-	`Flask` in the Python ecosystem,
-	in Java it's `Spring Boot`, 
-	and in `Ruby on Rails` for Ruby.
+	perfect for battery exam template since we just need a simple API to manage API
+	without the overhead of a full-featured framework.
+	It's also similar to `Flask` in the Python ecosystem, in Java it's `Spring Boot`, and in `Ruby on Rails` for Ruby.
 
 	Its a function that creates a new instance of the Hono application, 
 	which we can use to define our API routes and middleware.
