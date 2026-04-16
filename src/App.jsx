@@ -70,6 +70,29 @@ const App = () => {
 		answer: "",
 	});
 
+	// Function to load questions from the server
+	const load = async () => {
+		/* 
+			So what is `client.api.questions.$get()` doing here?
+
+			`client.endpoint.url.$httpMethod()` 
+			
+			is a pattern used in the Hono client to make API requests to the server.
+
+			In this case, `client.api.questions.$get()` is making a GET request to the `/api/questions` endpoint 
+			on the server to fetch the list of questions.
+			The `$get()` method is a shorthand provided by the Hono client 
+			to perform a GET request to the specified endpoint.
+
+			After the request is made, it returns a response object, which we can then call `.json()` on to parse the response data as JSON.
+
+		*/
+		const res = await client.api.questions.$get();
+		const data = await res.json();
+		setRows(data ?? []);
+		console.log("Loaded questions:", data);
+	};
+
 	const startEdit = (row) => {
 		setEditingId(row.id);
 		setEditForm({
@@ -81,6 +104,7 @@ const App = () => {
 				`ifExisting ?? ifNullish` 
 				
 				It is used to provide a default value when the left-hand side of the operator is null or undefined.
+				
 				In this case, if `row.category` is null or undefined, it will default to an empty string `""`.
 				This is useful for ensuring that the form fields are populated with valid values 
 				even if some data is missing from the `row` object.
@@ -104,14 +128,6 @@ const App = () => {
 		});
 		cancelEdit();
 		await load();
-	};
-
-	// Function to load questions from the server
-	const load = async () => {
-		const res = await client.api.questions.$get();
-		const data = await res.json();
-		setRows(Array.isArray(data) ? data : []);
-		console.log("Loaded questions:", data);
 	};
 
 	const deleteQuestion = async (id) => {
