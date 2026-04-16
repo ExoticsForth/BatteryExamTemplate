@@ -18,6 +18,37 @@ export default function App() {
 		question: "",
 		answer: "",
 	});
+	const [editingId, setEditingId] = useState(null);
+	const [editForm, setEditForm] = useState({
+		category: "",
+		difficulty: "",
+		question: "",
+		answer: "",
+	});
+
+	const startEdit = (row) => {
+		setEditingId(row.id);
+		setEditForm({
+			category: row.category ?? "",
+			difficulty: row.difficulty ?? "",
+			question: row.question ?? "",
+			answer: row.answer ?? "",
+		});
+	};
+
+	const cancelEdit = () => {
+		setEditingId(null);
+		setEditForm({ category: "", difficulty: "", question: "", answer: "" });
+	};
+
+	const saveEdit = async (id) => {
+		await client.api.questions[":id"].$patch({
+			param: { id: String(id) },
+			json: editForm,
+		});
+		cancelEdit();
+		await load();
+	};
 
 	// Function to load questions from the server
 	const load = async () => {
@@ -73,15 +104,79 @@ export default function App() {
 			</form>
 
 			{/* List of questions fetched from the server, displaying the question, category, difficulty, and answer */}
-			<ul>
-				{rows.map((r) => (
-					<li key={r.id}>
-						<strong>{r.question}</strong> | {r.category} | {r.difficulty}
-						<br />
-						{r.answer}
-					</li>
-				))}
-			</ul>
+			<table>
+				<thead>
+					<tr>
+						<th>Question</th>
+						<th>Category</th>
+						<th>Difficulty</th>
+						<th>Answer</th>
+						<th>Actions</th>
+					</tr>
+				</thead>
+				<tbody>
+					{rows.map((r) => (
+						<tr key={r.id}>
+							{editingId === r.id ? (
+								<>
+									<td>
+										<input
+											value={editForm.question}
+											onChange={(e) =>
+												setEditForm({ ...editForm, question: e.target.value })
+											}
+										/>
+									</td>
+									<td>
+										<input
+											value={editForm.category}
+											onChange={(e) =>
+												setEditForm({ ...editForm, category: e.target.value })
+											}
+										/>
+									</td>
+									<td>
+										<input
+											value={editForm.difficulty}
+											onChange={(e) =>
+												setEditForm({ ...editForm, difficulty: e.target.value })
+											}
+										/>
+									</td>
+									<td>
+										<input
+											value={editForm.answer}
+											onChange={(e) =>
+												setEditForm({ ...editForm, answer: e.target.value })
+											}
+										/>
+									</td>
+									<td>
+										<button type="button" onClick={() => saveEdit(r.id)}>
+											Save
+										</button>
+										<button type="button" onClick={cancelEdit}>
+											Cancel
+										</button>
+									</td>
+								</>
+							) : (
+								<>
+									<td>{r.question}</td>
+									<td>{r.category}</td>
+									<td>{r.difficulty}</td>
+									<td>{r.answer}</td>
+									<td>
+										<button type="button" onClick={() => startEdit(r)}>
+											Edit
+										</button>
+									</td>
+								</>
+							)}
+						</tr>
+					))}
+				</tbody>
+			</table>
 		</div>
 	);
 }

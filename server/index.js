@@ -34,6 +34,32 @@ app.post("/api/questions", async (c) => {
 	return c.json({ ok: true }, 201);
 });
 
+app.delete("/api/questions/:id", async (c) => {
+	const { id } = c.req.param();
+	await db.execute(sql`DELETE FROM question WHERE id = ${id}`);
+	console.log("Deleted question with id:", id);
+	return c.json({ ok: true }, 200);
+});
+
+app.patch("/api/questions/:id", async (c) => {
+	const { id } = c.req.param();
+	const body = await c.req.json();
+	const category = body.category ?? "";
+	const difficulty = body.difficulty ?? "";
+	const question = body.question ?? "";
+	const answer = body.answer ?? "";
+	await db.execute(
+		sql`UPDATE question SET category = ${category}, difficulty = ${difficulty}, question = ${question}, answer = ${answer} WHERE id = ${id}`,
+	);
+	console.log("Updated question with id:", id, {
+		category,
+		difficulty,
+		question,
+		answer,
+	});
+	return c.json({ ok: true }, 200);
+});
+
 // Start the server on port 8787
 serve({ fetch: app.fetch, port: 8787 });
 console.log("Server is running on http://localhost:8787");
