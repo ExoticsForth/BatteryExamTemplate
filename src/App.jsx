@@ -104,7 +104,7 @@ const App = () => {
 				`ifExisting ?? ifNullish` 
 				
 				It is used to provide a default value when the left-hand side of the operator is null or undefined.
-				
+
 				In this case, if `row.category` is null or undefined, it will default to an empty string `""`.
 				This is useful for ensuring that the form fields are populated with valid values 
 				even if some data is missing from the `row` object.
@@ -184,13 +184,16 @@ const App = () => {
 						The `onChange` event handler in the input field is a function that gets called whenever
 						the value of the input changes (i.e., when the user types something).
 						In this case, the `onChange` handler is updating the `form` state with the new value of the input field.
-						Specifically, it creates a new object by spreading the existing `form` state (`...form`) and then updates the `category` property with the new value from the input field (`e.target.value`).
+						Specifically, it creates a new object by spreading the existing `form` state (`...form`) 
+						and then updates the `category` property with the new value from the input field (`e.target.value`).
 						
 						The `value` attribute of the input field is set to `form.category`,
 						which means that the input field will display the current value of `form.category`.
-						In this way, the input field is controlled by React state, and any changes to the input will update the state accordingly.
+						In this way, the input field is controlled by React state, 
+						and any changes to the input will update the state accordingly.
 
-						the `...object` syntax is called the spread operator in JavaScript, and it allows you to create a new object by copying the properties of an existing object.
+						the `...object` syntax is called the spread operator in JavaScript, and it allows you 
+						to create a new object by copying the properties of an existing object.
 						In this case, it is used to create a new object that contains all the properties of the existing `form` state, 
 						and then we can override specific properties (like `category`) without mutating the original state object.
 						This is important in React because state should be treated as immutable, 
@@ -232,15 +235,15 @@ const App = () => {
 				</thead>
 				<tbody>
 					{/* 
-					So what is `.map` doing in the code?
+						So what is `.map` doing in the code?
 
-					The `.map` method is being used to iterate over the `rows` array
-					in comparison to the `for` loop in JavaScript.
-					The `rows` array is a state variable that holds the list of questions fetched from the server., 
-					which contains the list of questions fetched from the server.
-					For each question object `r` in the `rows` array, 
-					the `.map` method returns a new JSX element (a table row `<tr>`) 
-					that represents that question in the UI.
+						The `.map` method is being used to iterate over the `rows` array
+						in comparison to the `for` loop in JavaScript.
+						The `rows` array is a state variable that holds the list of questions fetched from the server., 
+						which contains the list of questions fetched from the server.
+						For each question object `r` in the `rows` array, 
+						the `.map` method returns a new JSX element (a table row `<tr>`) 
+						that represents that question in the UI.
 					*/}
 					{/* 
 							So what is the `key` attribute in the table row?
@@ -303,9 +306,14 @@ const App = () => {
 									{/* 
 										What's the `:` here? 
 
+										`(condition) ? (expressionIfTrue) : (expressionIfFalse)`
+
 										The `:` in this context is part of the ternary operator in JavaScript, 
 										which is a shorthand way of writing an `if-else` statement. 
-										The syntax for the ternary operator is: `condition ? expressionIfTrue : expressionIfFalse`.
+										
+										In this case, the code is checking if `editingId` is equal to `r.id`.
+										If it is true, it renders the first block of JSX (the input fields for editing).
+										If it is false, it renders the second block of JSX (the display of the question details).
 									
 									*/}
 									<td>{r.question}</td>
