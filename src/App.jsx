@@ -204,6 +204,7 @@ const App = () => {
 
 					The `onChange` event handler in the input field is a function that gets called whenever
 					the value of the input changes (i.e., when the user types something).
+
 					In this case, the `onChange` handler is updating the `form` state with the new value of the input field.
 					Specifically, it creates a new object by spreading the existing `form` state (`...form`) 
 					and then updates the `category` property with the new value from the input field (`e.target.value`).
@@ -212,6 +213,7 @@ const App = () => {
 
 					The `value` attribute of the input field is set to `form.category`,
 					which means that the input field will display the current value of `form.category`.
+					
 					In this way, the input field is controlled by React state, 
 					and any changes to the input will update the state accordingly.
 
