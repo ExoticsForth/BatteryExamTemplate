@@ -2,7 +2,7 @@
 "use strict";
 
 // Import necessary hooks and client from React and Hono
-import { useEffect, useState } from "react";
+import { Activity, useEffect, useState } from "react";
 import { hc } from "hono/client";
 
 // Initialize the Hono client to communicate with the server
@@ -294,7 +294,20 @@ const App = () => {
 					*/}
 					{rows.map((r) => (
 						<tr key={r.id}>
-							{editingId === r.id ? (
+							{/*
+								So what is `<Activity>` doing here?
+
+								`<Activity mode={condition ? "visible" : "hidden"}>`
+								
+								It's a React component that conditionally renders its children based on the `mode` prop.
+
+								In this case, we have two `<Activity>` components for each table row:
+								- The first `<Activity>` is rendered when `editingId === r.id`, which means that the current row is being edited.
+								- The second `<Activity>` is rendered when `editingId !== r.id`, which means that the current row is not being edited.
+
+								This allows us to show different UI elements for the editing state and the non-editing state of each question row in the table.		
+							*/}
+							<Activity mode={editingId === r.id ? "visible" : "hidden"}>
 								<>
 									<td>
 										<input
@@ -337,21 +350,9 @@ const App = () => {
 										</button>
 									</td>
 								</>
-							) : (
+							</Activity>
+							<Activity mode={editingId !== r.id ? "visible" : "hidden"}>
 								<>
-									{/* 
-										What's the `:` here? 
-
-										`(condition) ? (expressionIfTrue) : (expressionIfFalse)`
-
-										The `:` in this context is part of the ternary operator in JavaScript, 
-										which is a shorthand way of writing an `if-else` statement. 
-										
-										In this case, the code is checking if `editingId` is equal to `r.id`.
-										If it is true, it renders the first block of JSX (the input fields for editing).
-										If it is false, it renders the second block of JSX (the display of the question details).
-									
-									*/}
 									<td>{r.question}</td>
 									<td>{r.category}</td>
 									<td>{r.difficulty}</td>
@@ -365,7 +366,7 @@ const App = () => {
 										<button onClick={() => deleteQuestion(r.id)}>Delete</button>
 									</td>
 								</>
-							)}
+							</Activity>
 						</tr>
 					))}
 				</tbody>
