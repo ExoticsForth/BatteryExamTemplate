@@ -23,6 +23,7 @@ import { sql } from "drizzle-orm";
 */
 // Create a new Hono application instance
 const app = new Hono();
+const port = 8787;
 
 /*
 	So what is `drizzle` doing here?
@@ -64,6 +65,12 @@ const db = drizzle("postgresql://postgres@localhost:5432/battery");
 	- The PATCH endpoint updates an existing question based on its ID with the provided data.
 
 */
+
+// Define a simple GET endpoint at the root URL to test the server
+app.get("/", (c) => {
+	console.log("Received request at /");
+	return c.text("Two Takes, Cutie?!");
+});
 
 // Define a GET endpoint to fetch all questions from the database
 app.get("/api/questions", async (c) => {
@@ -193,5 +200,8 @@ app.patch("/api/questions/:id", async (c) => {
 });
 
 // Start the server on port 8787
-serve({ fetch: app.fetch, port: 8787 });
-console.log("Server is running on http://localhost:8787");
+serve({ fetch: app.fetch, port });
+
+const versionQuery = await db.execute(sql`SELECT version();`);
+console.log(`Database connected using ${versionQuery[0].version}`);
+console.log(`Server is running on http://localhost:${port}`);
