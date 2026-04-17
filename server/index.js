@@ -86,6 +86,21 @@ app.get("/api/questions", async (c) => {
 
 // Define a GET endpoint to search question based on question text
 app.get("/api/questions/search", async (c) => {
+	/*
+		So what is `c.req.query()` doing here?
+
+		`c.req.query("queryParamName")`
+
+		Its a method provided by the Hono framework to access query parameters from the incoming request URL.
+		In the URI, query parameters are the part of the URL that comes after the `?` symbol 
+		and are typically used to pass additional data to the server.
+
+		In this case, when a client sends a GET request to the `/api/questions/search` endpoint 
+		with a query parameter (e.g., `/api/questions/search?query=hono`),
+		this method will retrieve the value of the `query` parameter from the URL, 
+		which we can then use to filter our database query to search for questions that match the query text.
+
+	*/
 	const query = c.req.query("query") ?? "";
 	const rows = await db.execute(
 		sql`SELECT * FROM question WHERE question ILIKE ${`%${query}%`} ORDER BY question DESC`,
@@ -108,8 +123,8 @@ app.post("/api/questions", async (c) => {
 	*/
 	const body = await c.req.json();
 
-	const category = body.category ?? "library";
-	const difficulty = body.difficulty ?? "easy";
+	const category = body.category ?? "";
+	const difficulty = body.difficulty ?? "";
 	const question = body.question ?? "";
 	const answer = body.answer ?? "";
 
