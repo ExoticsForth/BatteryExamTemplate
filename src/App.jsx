@@ -55,14 +55,14 @@ const App = () => {
 
 		The `{}` here is an object literal in JavaScript.
 		This is similar to tuples in Python, but in JavaScript, we use objects to store key-value pairs instead of tuples.
-
 		It is used to create a new object with the specified properties and values.
+
 		In this case, it initializes the `form` state with an object that has properties for `category`, `difficulty`, `question`, and `answer`, all set to empty strings.
 		This object will be used to hold the data for a new question that the user wants to add through the form in the UI.
 	*/
 		{
-			category: "library",
-			difficulty: "easy",
+			category: "",
+			difficulty: "",
 			question: "",
 			answer: "",
 		},
@@ -213,7 +213,7 @@ const App = () => {
 
 					The `value` attribute of the input field is set to `form.category`,
 					which means that the input field will display the current value of `form.category`.
-					
+
 					In this way, the input field is controlled by React state, 
 					and any changes to the input will update the state accordingly.
 
