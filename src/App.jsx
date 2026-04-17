@@ -295,7 +295,7 @@ const App = () => {
 					{rows.map((r) => (
 						<tr key={r.id}>
 							{/*
-								So what is `<Activity>` doing here?
+								So what is `<Activity>`, and the `: ?` doing here?
 
 								`<Activity mode={condition ? "visible" : "hidden"}>`
 								
@@ -304,8 +304,16 @@ const App = () => {
 								In this case, we have two `<Activity>` components for each table row:
 								- The first `<Activity>` is rendered when `editingId === r.id`, which means that the current row is being edited.
 								- The second `<Activity>` is rendered when `editingId !== r.id`, which means that the current row is not being edited.
-
 								This allows us to show different UI elements for the editing state and the non-editing state of each question row in the table.		
+							
+								`condiftion ? ifTrue : ifFalse`
+
+								This is the ternary operator, which is a shorthand way of writing an if-else statement.
+								Think of it as a concise way to choose between two values based on a condition.
+
+								In this case, it is used to determine the value of the `mode` prop for the `<Activity>` 
+								component based on whether the current row is being edited or not.
+							
 							*/}
 							<Activity mode={editingId === r.id ? "visible" : "hidden"}>
 								<>
