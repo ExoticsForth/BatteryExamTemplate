@@ -6,10 +6,9 @@ import { useEffect, useState } from "react";
 import { hc } from "hono/client";
 
 // Initialize the Hono client to communicate with the server
-/* Make sure proxy is set up correctly in Vite config to avoid CORS issues during development */
+// Make sure proxy is set up correctly in Vite config to avoid CORS issues during development
 const client = hc("/");
 
-// Define the main App component
 /*
 	So what is `const App = () => {}` doing here?
 	
@@ -28,19 +27,24 @@ const client = hc("/");
 	to render the UI.
 	- While a camel cased function name (like submit) is typically used for regular functions that are not components. 
 */
+// Define the main App component
 const App = () => {
 	// State to hold the list of questions and the form data for new questions
 
 	/* 
-	So what does `useState` do in React?
+		So what does `useState` do in React?
 
-	useState returns two values of arrays 
-	
-	const [get, set] = useState(defaultValue);
+		`const [get, set] = useState(defaultValue);`
 
-	The index 0 is the current state value, and the index 1 is a function that allows you to update that state.
-	When you call the update function, it triggers a re-render of the component with the new state value. 
-	This is how React manages state and ensures that the UI stays in sync with the underlying data.
+		useState returns two valued array, the first value is the current state value, 
+		and the second value is a function that allows you to update that state. 
+		Think of it as a getter and setter in Class Primitives, but for a state variable in React.
+
+		When you call the update function, it triggers a re-render of the component with the new state value. 
+		This is how React manages state and ensures that the UI stays in sync with the underlying data.
+
+		In this case, we use the setRows function to update the rows state whenever we fetch new data from the server,
+		and then the rows to fetch the list of questions to display in the UI.
 	*/
 	const [rows, setRows] = useState([]);
 	const [form, setForm] = useState(
@@ -78,15 +82,17 @@ const App = () => {
 
 			`client.endpoint.url.$httpMethod()` 
 			
-			is a pattern used in the Hono client to make API requests to the server.
+			It's a pattern used in the Hono client to make API requests to the server.
 
 			In this case, `client.api.questions.$get()` is making a GET request to the `/api/questions` endpoint 
 			on the server to fetch the list of questions.
-			The `$get()` method is a shorthand provided by the Hono client 
+			The `$get()` method is a shorthand HTTP method provided by the Hono client 
 			to perform a GET request to the specified endpoint.
 
 			After the request is made, it returns a response object, which we can then call `.json()` on to parse the response data as JSON.
 
+			In this case, we are fetching the list of questions from the server and then updating the `rows` state with the fetched data,
+			which will trigger a re-render of the component to display the updated list of questions in the UI.
 		*/
 		const res = await client.api.questions.$get();
 		const data = await res.json();
@@ -138,14 +144,17 @@ const App = () => {
 	};
 
 	/* 
-	useEffect is a hook in React that allows you to perform side effects in function components.
+		So what is `useEffect` doing here?
 
-	it accept two arguments: a function that contains the side effect code, and an optional array of dependencies.
+		`useEffect(effectFunction, [dependencies])`
+
+		useEffect is a hook in React that allows you to perform side effects in function components.
+		it accept two arguments: a function that contains the side effect code, and an optional array of dependencies.
 	
-	the dependencies array tells React when to re-run the effect. If the array is empty, the effect will only run once when the component mounts.
-	but when it has dependencies, the effect will run whenever any of those dependencies change. such as a state variable or a prop.
+		The dependencies array tells React when to re-run the effect. If the array is empty, the effect will only run once when the component mounts.
+		but when it has dependencies, the effect will run whenever any of those dependencies change. such as a state variable or a prop.
 
-	In this case, the load function is called when the component mounts to fetch the initial list of questions from the server.
+		In this case, the load function is called when the component mounts to fetch the initial list of questions from the server.
 	*/
 	// useEffect hook to load questions when the app mounts
 	useEffect(() => {
@@ -153,13 +162,12 @@ const App = () => {
 	}, []);
 
 	/*
-	So what's the `e` parameter in the submit function?
+		So what's the `e` parameter in the submit function?
 
-	The `e` parameter in the `submit` function stands for "event". 
-	It is a common convention to use `e` or `event` as the parameter name for event handlers in JavaScript.
+		The `e` parameter in the `submit` function stands for "event". 
+		It is a common convention to use `e` or `event` as the parameter name for event handlers in JavaScript.
 
-	When the form is submitted, the `submit` function is called with an event object that contains information about the event that occurred (in this case, the form submission).
-
+		When the form is submitted, the `submit` function is called with an event object that contains information about the event that occurred (in this case, the form submission).
 	*/
 	// Function to handle form submission for adding a new question
 	const submit = async (e) => {
@@ -172,6 +180,16 @@ const App = () => {
 		console.log("Submitted new question:", form);
 	};
 
+	const handleSearch = async (e) => {
+		const query = e.target.value;
+		const res = await client.api.questions.search.$get({
+			query: { query: query },
+		});
+		const data = await res.json();
+		setRows(data ?? []);
+		console.log("Search query:", query, "Search results:", data);
+	};
+
 	// HTML render the UI for the app, including a form to add new questions and a list of existing questions
 	return (
 		<div>
@@ -180,26 +198,33 @@ const App = () => {
 			{/* Form to add a new question with inputs for category, difficulty, question text, and answer */}
 			<form onSubmit={submit}>
 				{/*	
-						So what is the onChange event handler, the `...object`, and value doing in the input field?
+					So what is the `onChange` event handler, the `...object`, and `value` doing in the input field?
 
-						The `onChange` event handler in the input field is a function that gets called whenever
-						the value of the input changes (i.e., when the user types something).
-						In this case, the `onChange` handler is updating the `form` state with the new value of the input field.
-						Specifically, it creates a new object by spreading the existing `form` state (`...form`) 
-						and then updates the `category` property with the new value from the input field (`e.target.value`).
-						
-						The `value` attribute of the input field is set to `form.category`,
-						which means that the input field will display the current value of `form.category`.
-						In this way, the input field is controlled by React state, 
-						and any changes to the input will update the state accordingly.
+					`onChange={(event || e) => {}}`
 
-						the `...object` syntax is called the spread operator in JavaScript, and it allows you 
-						to create a new object by copying the properties of an existing object.
-						In this case, it is used to create a new object that contains all the properties of the existing `form` state, 
-						and then we can override specific properties (like `category`) without mutating the original state object.
-						This is important in React because state should be treated as immutable, 
-						and using the spread operator helps ensure that we are creating a new state object rather than modifying the existing one.
-						*/}
+					The `onChange` event handler in the input field is a function that gets called whenever
+					the value of the input changes (i.e., when the user types something).
+					In this case, the `onChange` handler is updating the `form` state with the new value of the input field.
+					Specifically, it creates a new object by spreading the existing `form` state (`...form`) 
+					and then updates the `category` property with the new value from the input field (`e.target.value`).
+
+					`value={setStateVariable}`
+
+					The `value` attribute of the input field is set to `form.category`,
+					which means that the input field will display the current value of `form.category`.
+					In this way, the input field is controlled by React state, 
+					and any changes to the input will update the state accordingly.
+
+					`...objectName`
+
+					the `...object` syntax is called the spread operator in JavaScript, and it allows you 
+					to create a new object by copying the properties of an existing object.
+
+					In this case, it is used to create a new object that contains all the properties of the existing `form` state, 
+					and then we can override specific properties (like `category`) without mutating the original state object.
+					This is important in React because state should be treated as immutable, 
+					and using the spread operator helps ensure that we are creating a new state object rather than modifying the existing one.
+				*/}
 				<input
 					placeholder="category"
 					value={form.category}
@@ -222,6 +247,10 @@ const App = () => {
 				/>
 				<button type="submit">Add</button>
 			</form>
+			{/* Form for Search Bar */}
+			<form>
+				<input placeholder="Search questions..." onChange={handleSearch} />
+			</form>
 
 			{/* List of questions fetched from the server, displaying the question, category, difficulty, and answer */}
 			<table>
@@ -236,26 +265,32 @@ const App = () => {
 				</thead>
 				<tbody>
 					{/* 
-						So what is `.map` doing in the code?
+						So what is `.map` and `key` doing in the code?
+
+						`arrayName.map((element) => { returnBlock })`
 
 						The `.map` method is being used to iterate over the `rows` array
 						in comparison to the `for` loop in JavaScript.
-						The `rows` array is a state variable that holds the list of questions fetched from the server., 
-						which contains the list of questions fetched from the server.
-						For each question object `r` in the `rows` array, 
-						the `.map` method returns a new JSX element (a table row `<tr>`) 
+						
+						In this case the `.map` method returns a new JSX element (a table row `<tr>`) 
 						that represents that question in the UI.
-					*/}
-					{/* 
-							So what is the `key` attribute in the table row?
+						It's similar to: for each question object `r` in the `rows` array, 
+						do return a table row with the question details.
 
-							The `key` attribute in the table row is a special attribute in React that helps identify 
-							which items in a list have changed, been added, or removed, 
-							usually using the unique identifier of the item (like `id` in this case from the database's Primary Key).
-							When you render a list of elements in React (like the table rows in this case), 
-							you need to provide a unique `key` for each element. 
-							This allows React to efficiently update the UI when the list changes, 
-							as it can track which items have been modified based on their keys.
+						`<xmlElement key={primaryKey}>`
+
+						The `key` attribute in the table row is a special attribute in React that helps identify 
+						which items in a list have changed, been added, or removed, 
+						usually using the unique identifier of the item (like `id` in this case from the database's Primary Key).
+						When you render a list of elements in React (like the table rows in this case), 
+						you need to provide a unique `key` for each element. 
+
+						This allows React to efficiently update the UI when the list changes, 
+						as it can track which items have been modified based on their keys.
+
+						In this case we use the question's primary key as the `key` for each table row 
+						to ensure that each row is uniquely identifiable by React.
+
 					*/}
 					{rows.map((r) => (
 						<tr key={r.id}>

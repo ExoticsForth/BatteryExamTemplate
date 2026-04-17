@@ -40,7 +40,7 @@ const db = drizzle("postgresql://postgres@localhost:5432/battery");
 /*
 	So what is `app.get`, `app.post`, `app.delete`, and `app.patch` doing here?
 
-	app.httpMethod(endpointURL, handlerFunction)
+	`app.httpMethod(endpointURL, handlerFunction)`
 
 	So remember we intialized our Hono application with `const app = Hono();` 
 	and now we are using that `app` instance to define our API routes.
@@ -71,16 +71,26 @@ app.get("/api/questions", async (c) => {
 	console.log("Fetched questions:", rows);
 
 	/* 
-	So what is `return c.json()` doing here?
+		So what is `return c.json()` doing here?
 
-	return c.json()
+		`return c.json()`
 
-	Its a method provided by the Hono framework to send a JSON response back to the client.
+		Its a method provided by the Hono framework to send a JSON response back to the client.
 
-	In this case, after successfully inserting the new question into the database, 
-	we use `c.json()` to send a JSON response including the rows we fetched from the database,
-	which contains all the questions.
+		In this case, after successfully inserting the new question into the database, 
+		we use `c.json()` to send a JSON response including the rows we fetched from the database,
+		which contains all the questions.
 	*/
+	return c.json(rows);
+});
+
+// Define a GET endpoint to search question based on question text
+app.get("/api/questions/search", async (c) => {
+	const query = c.req.query("query") ?? "";
+	const rows = await db.execute(
+		sql`SELECT * FROM question WHERE question ILIKE ${`%${query}%`} ORDER BY question DESC`,
+	);
+	console.log("Searched questions with query:", query, "Results:", rows);
 	return c.json(rows);
 });
 
@@ -89,7 +99,7 @@ app.post("/api/questions", async (c) => {
 	/*
 		So what is `c.req.json()` doing here?
 
-		c.req.json() 
+		`c.req.json()`
 		
 		Its a method provided by the Hono framework to parse the incoming request body as JSON.
 
